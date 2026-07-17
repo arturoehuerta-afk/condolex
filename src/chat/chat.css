@@ -1,0 +1,163 @@
+/* ═══ CONDOLEX Mensajería ═══ */
+:root{
+  --morado:#5E35B1;--morado-c:#EDE7F6;
+  --rojo-osc:#8E2C2C;
+  --fondo-chat:#EDF2F7;
+}
+
+.chat-app{display:flex;height:100vh;height:100dvh;background:var(--g1);overflow:hidden;}
+
+/* ── PANEL LISTA (izquierda en desktop, pantalla completa en móvil) ── */
+.panel-lista{width:380px;min-width:320px;background:#fff;border-right:1px solid var(--g3);display:flex;flex-direction:column;flex-shrink:0;}
+.lista-appbar{background:var(--azul);color:#fff;padding:14px 16px;flex-shrink:0;}
+.lista-appbar-linea{display:flex;align-items:center;justify-content:space-between;}
+.marca{display:flex;align-items:center;gap:8px;}
+.marca-emblema{width:26px;height:auto;flex-shrink:0;}
+.lista-logo{font-family:var(--font-d);font-size:19px;letter-spacing:.5px;color:var(--dorado-suave);}
+.firma-pill{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.10);border:1px solid rgba(212,184,118,.35);border-radius:14px;padding:3px 10px;font-size:10px;cursor:pointer;}
+.firma-punto{width:6px;height:6px;border-radius:50%;background:#7BE87B;}
+
+/* SOS */
+.sos-btn{margin:12px 12px 4px;background:linear-gradient(135deg,#D32F2F,#B71C1C);border-radius:14px;padding:11px 14px;display:flex;align-items:center;gap:11px;color:#fff;box-shadow:0 4px 14px rgba(183,28,28,.30);cursor:pointer;user-select:none;flex-shrink:0;border:none;width:calc(100% - 24px);font-family:var(--font);text-align:left;transition:transform .1s;}
+.sos-btn:active{transform:scale(.98);}
+.sos-icono{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:17px;animation:sos-latido 2.4s ease-in-out infinite;flex-shrink:0;}
+@keyframes sos-latido{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.35)}50%{box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.sos-txt b{display:block;font-size:13px;}
+.sos-txt span{font-size:10px;opacity:.85;}
+.sos-progreso{position:absolute;inset:0;background:rgba(255,255,255,.25);border-radius:14px;transform-origin:left;transform:scaleX(0);}
+
+/* lista de salas */
+.salas-scroll{flex:1;overflow-y:auto;padding:6px 0 14px;}
+.sala-item{display:flex;gap:11px;padding:12px 14px;align-items:center;cursor:pointer;transition:background .15s;border:none;background:none;width:100%;text-align:left;font-family:var(--font);}
+.sala-item:hover{background:var(--g1);}
+.sala-item.activa{background:var(--azul-c);}
+.sala-item + .sala-item{border-top:1px solid var(--g2);}
+.sala-av{width:46px;height:46px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+.sala-body{flex:1;min-width:0;}
+.sala-top{display:flex;justify-content:space-between;align-items:baseline;}
+.sala-nombre{font-size:14px;font-weight:600;color:var(--negro);}
+.sala-hora{font-size:10px;color:var(--g4);}
+.sala-msg{font-size:12px;color:var(--g5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px;display:flex;align-items:center;gap:4px;}
+.sala-msg .check-azul{color:var(--azul-m);flex-shrink:0;}
+.sala-badge{min-width:18px;height:18px;border-radius:9px;background:var(--verde);color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;margin-left:auto;flex-shrink:0;}
+.sala-badge.rojo{background:var(--rojo);}
+.sala-pin{font-size:9px;font-weight:700;letter-spacing:.4px;color:var(--ambar);flex-shrink:0;}
+.sala-pin.legal{color:var(--morado);}
+
+/* ── PANEL CHAT (derecha) ── */
+.panel-chat{flex:1;display:flex;flex-direction:column;min-width:0;background:var(--fondo-chat);}
+.chat-vacio{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--g4);gap:8px;}
+.chat-vacio-emblema{width:64px;height:auto;opacity:.85;margin-bottom:6px;}
+.chat-vacio-logo{font-family:var(--font-d);font-size:26px;color:var(--azul);letter-spacing:.5px;}
+
+.chat-cabecera{color:#fff;padding:12px 16px;display:flex;align-items:center;gap:11px;flex-shrink:0;background:var(--azul);}
+.chat-volver{background:none;border:none;color:#fff;font-size:20px;cursor:pointer;padding:2px 6px;display:none;}
+.chat-cab-av{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.chat-cab-titulo{flex:1;min-width:0;}
+.chat-cab-titulo b{display:block;font-size:14.5px;}
+.chat-cab-titulo span{font-size:11px;opacity:.8;}
+
+.chat-mensajes{flex:1;overflow-y:auto;padding:14px 14px 18px;display:flex;flex-direction:column;gap:9px;}
+
+.msj{max-width:min(78%,560px);border-radius:15px;padding:9px 12px;font-size:13px;line-height:1.5;position:relative;box-shadow:0 1px 2px rgba(0,0,0,.06);}
+.msj-otro{background:#fff;align-self:flex-start;border-top-left-radius:5px;}
+.msj-mio{background:var(--azul-c);align-self:flex-end;border-top-right-radius:5px;}
+.msj-sys{background:var(--ambar-c);align-self:center;max-width:min(92%,600px);text-align:center;font-size:11.5px;color:var(--ambar);border-radius:11px;padding:7px 14px;box-shadow:none;}
+.msj-sys.legal{background:var(--morado-c);color:var(--morado);}
+.msj-sys.rojo{background:var(--rojo-c);color:var(--rojo);font-weight:500;}
+.msj-autor{font-size:10.5px;font-weight:700;margin-bottom:2px;}
+.msj-meta{display:flex;justify-content:flex-end;gap:4px;align-items:center;font-size:9.5px;color:var(--g4);margin-top:3px;}
+.msj-meta .sello{color:var(--azul-m);font-weight:700;}
+
+/* reacción me importa */
+.reaccion{display:inline-flex;align-items:center;gap:4px;background:var(--g1);border:1px solid var(--g3);border-radius:12px;padding:3px 9px;font-size:11px;color:var(--g5);margin-top:6px;cursor:pointer;font-family:var(--font);transition:all .15s;}
+.reaccion.on{background:var(--azul-c);border-color:var(--azul-m);color:var(--azul);font-weight:600;}
+
+/* tarjetas dentro del chat */
+.tarjeta{background:#fff;align-self:stretch;max-width:min(100%,600px);border-radius:16px;padding:14px;box-shadow:0 3px 10px rgba(31,78,121,.10);margin:0 auto;width:100%;}
+.tarjeta.borde-azul{border:1.5px solid var(--azul-m);}
+.tarjeta.borde-morado{border:1.5px solid var(--morado);}
+.tarjeta.borde-verde{border:1.5px solid var(--verde);}
+.tarjeta.borde-rojo{border:1.5px solid var(--rojo);}
+.tarjeta-tag{display:inline-block;font-size:9.5px;font-weight:700;padding:2px 9px;border-radius:10px;letter-spacing:.4px;margin-bottom:5px;}
+.tag-verde{background:var(--verde-c);color:var(--verde);}
+.tag-morado{background:var(--morado-c);color:var(--morado);}
+.tag-rojo{background:var(--rojo-c);color:var(--rojo);}
+.tarjeta-titulo{font-size:13.5px;font-weight:700;color:var(--negro);margin-bottom:3px;}
+.tarjeta-sub{font-size:11px;color:var(--g5);margin-bottom:10px;}
+
+/* opciones de votación */
+.voto-opcion{border:1.5px solid var(--g3);border-radius:11px;padding:8px 11px;margin-bottom:6px;cursor:pointer;transition:all .15s;position:relative;overflow:hidden;}
+.voto-opcion:hover{border-color:var(--azul-m);}
+.voto-opcion.elegida{border-color:var(--azul);background:var(--azul-c);}
+.voto-op-linea{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;color:var(--negro);position:relative;z-index:1;}
+.voto-op-desc{font-size:10.5px;color:var(--g5);position:relative;z-index:1;}
+.voto-op-barra{position:absolute;left:0;top:0;bottom:0;background:var(--azul-c);opacity:.5;transition:width .5s;}
+.voto-pie{display:flex;justify-content:space-between;align-items:center;margin-top:9px;gap:8px;flex-wrap:wrap;}
+.voto-info{font-size:10.5px;color:var(--g5);}
+.btn-chat{background:var(--azul);color:#fff;border:none;border-radius:10px;padding:8px 15px;font-family:var(--font);font-size:12px;font-weight:600;cursor:pointer;transition:background .15s;}
+.btn-chat:hover{background:var(--azul-h);}
+.btn-chat.verde{background:var(--verde);}
+.btn-chat.morado{background:var(--morado);}
+.btn-chat.rojo{background:var(--rojo-osc);}
+.btn-chat:disabled{background:var(--g3);color:var(--g4);cursor:default;}
+.confirmado{background:var(--verde-c);border:1px solid #A5CFA5;border-radius:10px;padding:8px 11px;font-size:11.5px;color:var(--verde);margin-top:8px;line-height:1.5;}
+
+/* quórum */
+.quorum-barra{height:10px;background:var(--g2);border-radius:5px;overflow:hidden;position:relative;margin:6px 0 4px;}
+.quorum-fill{height:100%;background:linear-gradient(90deg,var(--morado),#7E57C2);border-radius:5px;transition:width .6s;}
+.quorum-marca{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--rojo);}
+.quorum-info{display:flex;justify-content:space-between;font-size:10px;color:var(--g5);}
+
+/* votos formales */
+.votos-formales{display:flex;gap:6px;margin-top:8px;}
+.vf{flex:1;border:1.5px solid var(--g3);border-radius:9px;padding:7px 4px;text-align:center;font-size:10.5px;font-weight:600;cursor:pointer;transition:all .15s;color:var(--g5);background:#fff;font-family:var(--font);}
+.vf:hover{border-color:var(--morado);}
+.vf.on{border-color:var(--morado);background:var(--morado-c);color:var(--morado);}
+.vf b{display:block;font-size:14px;}
+
+/* chips (quejas) */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;}
+.chip{border:1.5px solid var(--g3);background:#fff;border-radius:15px;padding:5px 12px;font-size:11px;font-weight:600;color:var(--g5);cursor:pointer;transition:all .15s;font-family:var(--font);}
+.chip:hover{border-color:var(--rojo);}
+.chip.on{background:var(--rojo-c);border-color:var(--rojo);color:var(--rojo);}
+.chip.azul:hover{border-color:var(--azul-m);}
+.chip.azul.on{background:var(--azul-c);border-color:var(--azul-m);color:var(--azul);}
+
+/* checklist */
+.check-item{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--negro);padding:3px 0;}
+.check-ok{color:var(--verde);font-weight:700;}
+.check-pend{color:var(--rojo);font-weight:700;}
+
+/* adjunto */
+.adjunto{display:flex;align-items:center;gap:9px;background:var(--g1);border:1px solid var(--g3);border-radius:11px;padding:8px 11px;margin-top:6px;}
+.adjunto-icono{width:34px;height:34px;border-radius:9px;background:var(--g2);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;}
+.adjunto-info b{display:block;font-size:11px;}
+.adjunto-info span{font-size:9.5px;color:var(--g4);}
+
+/* carriles */
+.carril-op{display:flex;gap:9px;align-items:flex-start;padding:9px 10px;border-radius:10px;margin-bottom:6px;cursor:pointer;border:1.5px solid transparent;transition:all .15s;}
+.carril-op.reg{background:var(--ambar-c);}
+.carril-op.civ{background:var(--azul-c);}
+.carril-op:hover{border-color:var(--g4);}
+.carril-op b{font-size:11.5px;display:block;margin-bottom:1px;}
+.carril-op span{font-size:10px;color:var(--g5);line-height:1.45;display:block;}
+
+/* barra escribir */
+.chat-escribir{display:flex;gap:8px;padding:10px 12px;background:#fff;border-top:1px solid var(--g3);flex-shrink:0;align-items:center;}
+.chat-escribir input{flex:1;border:1px solid var(--g3);border-radius:20px;padding:9px 15px;font-family:var(--font);font-size:13px;outline:none;background:var(--g1);}
+.chat-escribir input:focus{border-color:var(--azul-m);}
+.btn-enviar{width:38px;height:38px;border-radius:50%;background:var(--azul);color:#fff;border:none;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0;}
+.nota-firma{font-size:9px;color:var(--g4);text-align:center;padding:4px 0 8px;background:#fff;}
+
+/* acciones rápidas (cuenta) */
+.acciones-rapidas{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#fff;border-top:1px solid var(--g2);}
+
+/* ── RESPONSIVE MÓVIL ── */
+@media(max-width:820px){
+  .panel-lista{width:100%;min-width:0;}
+  .panel-lista.oculta{display:none;}
+  .panel-chat{position:fixed;inset:0;z-index:50;}
+  .panel-chat.oculto{display:none;}
+  .chat-volver{display:block;}
+}
